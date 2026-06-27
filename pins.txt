@@ -1,0 +1,58 @@
+led:
+pc8: led blue  (TIM8 CH3 AF3)
+pb5: led green (TIM3 CH2 AF2)
+pb4: led red   (TIM3 CH1 AF2)
+
+display (ST7789V via FMC, 16-bit 8080 parallel):
+  FMC data/address (AF12):
+    PD14: FMC_D0
+    PD15: FMC_D1
+    PD0:  FMC_D2
+    PD1:  FMC_D3
+    PE7:  FMC_D4
+    PE8:  FMC_D5
+    PE9:  FMC_D6
+    PE10: FMC_D7
+    PE11: FMC_D8
+    PE12: FMC_D9
+    PE13: FMC_D10
+    PE14: FMC_D11
+    PE15: FMC_D12
+    PD8:  FMC_D13
+    PD9:  FMC_D14
+    PD10: FMC_D15
+    PD4:  FMC_NOE  -> LCD RD
+    PD5:  FMC_NWE  -> LCD WR
+    PD7:  FMC_NE1  -> LCD CS (chip select, active low)  !! PD7 ABSENT DU LQFP100 !!
+    PC7:  FMC_NE1  -> LCD CSX (AF9) — pin réel câblé au CSX
+    PD11: FMC_A16  -> LCD D/C (0=command, 1=data)
+  control GPIOs:
+    PE4:  LCD_POW_EN  (output, active high)
+    PC13: LCD_RESET   (output, active low = reset, verified in 0x08000000.bin)
+    PD3:  Backlight EN -> RT9365 EN (output, active high)
+    PB1:  LCD_TE      (input, tearing effect)
+
+keyboard:
+           +-------+-------+-------+-------+------+------+
+           | PC1   | PC9   | PC11  | PC4   | PC5  | PC6  |
+           +-------+-------+-------+-------+------+------+
+           | 1     | 2     | 3     | 4     | 5    | 6    |
++------+---+=======+=======+=======+=======+======+======+
+| PA1  | A # left  | up    | down  | right | Ok   | back |
++------+---+-------+-------+-------+-------+------+------+
+| PA0  | B # Home  |       | Pwr   |       |      |      |
++------+---+-------+-------+-------+-------+------+------+
+| PA2  | C # shift | alpha | x,n,t | var   | tlb  | del  |
++------+---+-------+-------+-------+-------+------+------+
+| PA3  | D # e^x   | ln    | log   | i     | ,    | x^y  |
++------+---+-------+-------+-------+-------+------+------+
+| PA6  | E # sin   | cos   | tan   | pi    | sqrt | X^2  |
++------+---+-------+-------+-------+-------+------+------+
+| PA7  | F # 7     | 8     | 9     | (     | )    |      |
++------+---+-------+-------+-------+-------+------+------+
+| PA8  | G # 4     | 5     | 6     | *     | /    |      |
++------+---+-------+-------+-------+-------+------+------+
+| PA10 | H # 1     | 2     | 3     | +     | -    |      |
++------+---+-------+-------+-------+-------+------+------+
+| PA15 | I # 0     | .     | x10^x | Ans   | Exe  |      |
++------+---+-------+-------+-------+-------+------+------+
