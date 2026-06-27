@@ -1,3 +1,4 @@
+#this is not verified
 led:
 pc8: led blue  (TIM8 CH3 AF3)
 pb5: led green (TIM3 CH2 AF2)
